@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}
+  TickItOff | Updated Tasks
+{% endblock title %}
+{% block content %}
+  <div class="card">
+    <div class="card-header">Create a new Task</div>
+    <div class="card-body">
+      <form method="post">
+        {% csrf_token %}
+        <!-- First Input Field -->
+        <div class="form-floating mb-3">
+          <input type="text"
+                 class="form-control"
+                 id="title"
+                 name="title"
+                 placeholder="Get Groceries"
+                 value="{{ data.title }}"
+                 required />
+          <label for="title">Task title</label>
+        </div>
+        <!-- Textarea Field -->
+        <div class="form-floating mb-3">
+          <textarea class="form-control"
+                    placeholder="Buy vegetables and fruits from Praveen Anna"
+                    id="desc"
+                    name="desc"
+                    style="height: 120px">{{ data.desc }}</textarea>
+          <label for="desc">Task details</label>
+        </div>
+        <button type="submit" class="btn btn-success mb-2">Update Task</button>
+        <a href="{% url 'home' %}" class="btn btn-secondary mb-2">Cancel</a>
+      </form>
+    </div>
+  </div>
+{% endblock content %}

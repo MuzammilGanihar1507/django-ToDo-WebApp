@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}
+  TickItOff | Home
+{% endblock title %}
+{% block content %}
+  <div class="container">
+        <div class="d-flex justify-content-center gap-5 mb-4">
+            <a href="{% url 'complete_all_tasks' %}" class="btn btn-info"><h3><b>Mark All Tasks As Completed </b></h3></a>
+            
+            <a href="{% url 'delete_all_tasks' %}" class="btn btn-danger"><h3><b>Delete All Tasks</b></h3></a>
+        </div>
+    <div class="row gx-5">
+      {% for task in data %}
+        <div class="col-3 mb-5">
+          <div class="card">
+            <div class="card-header">{{ task.id }}</div>
+            <div class="card-body ">
+              <h5 class="card-title">{{ task.title }}</h5>
+              <p class="card-text">{{ task.desc }}</p>
+              <center>
+              <a href="{% url 'complete_task' task.id %}" class="btn btn-success mb-2 ">Mark as completed</a>
+              <br>
+              <a href="{% url 'update_task' task.id %}" class="btn btn-warning mb-2">Update Task</a>
+              <a href="{% url 'delete_task' task.id %}" class="btn btn-danger  mb-2">Delete Task</a></center>
+            </div>
+            <div class="card-footer">Last Updated: {{ task.last_modified|timesince }} ago</div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+{% endblock content %}
